@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You! - OpenClaw Template Pack</title>
+    <style>
+        :root { --primary: #6366f1; --success: #22c55e; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary) 0%, #0ea5e9 100%);
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        .checkmark {
+            width: 80px;
+            height: 80px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 40px;
+            color: white;
+        }
+        h1 { font-size: 2rem; margin-bottom: 15px; color: #1e293b; }
+        p { color: #64748b; margin-bottom: 20px; }
+        .download-button {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            margin: 20px 0;
+            transition: transform 0.2s;
+        }
+        .download-button:hover { transform: translateY(-2px); }
+        .instructions {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            text-align: left;
+        }
+        .instructions h3 { margin-bottom: 15px; color: #1e293b; }
+        .instructions ol { padding-left: 20px; color: #64748b; }
+        .instructions li { margin-bottom: 10px; }
+        .support { margin-top: 30px; color: #94a3b8; font-size: 0.9rem; }
+        .support a { color: var(--primary); }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="checkmark">✓</div>
+        <h1>Thank You! 🎉</h1>
+        <p>Your OpenClaw Template Pack is ready to download.</p>
+        
+        <a href="https://github.com/drkavner/openclaw-template-shop/archive/refs/heads/master.zip" class="download-button">
+            📦 Download Template Pack
+        </a>
+        
+        <div class="instructions">
+            <h3>Quick Start:</h3>
+            <ol>
+                <li>Unzip the downloaded file</li>
+                <li>Choose a template folder (e.g., <code>executive-assistant/</code>)</li>
+                <li>Copy the files to your OpenClaw workspace</li>
+                <li>Customize the <code>{{VARIABLES}}</code> in each file</li>
+                <li>Start chatting with your new AI assistant!</li>
+            </ol>
+        </div>
+        
+        <p class="support">
+            Questions? Email <a href="mailto:support@cerebratech.ai">support@cerebratech.ai</a>
+        </p>
+    </div>
+</body>
+</html>

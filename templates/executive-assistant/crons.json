@@ -1,0 +1,44 @@
+{
+  "template": "executive-assistant",
+  "variables": {
+    "MORNING_TIME": "06:00",
+    "EVENING_TIME": "18:00",
+    "TIMEZONE": "America/New_York"
+  },
+  "crons": [
+    {
+      "name": "morning-briefing",
+      "description": "Daily morning briefing",
+      "schedule": "0 {{MORNING_HOUR}} * * *",
+      "timezone": "{{TIMEZONE}}",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "🌅 MORNING BRIEFING TIME\n\n1. Check weather for {{LOCATION}}\n2. Review today's calendar events\n3. Scan inbox for important emails\n4. Compile and send morning briefing to {{USER_NAME}}\n\nFollow the briefing template in AGENTS.md.",
+        "deliver": true,
+        "channel": "{{CHANNEL}}"
+      }
+    },
+    {
+      "name": "evening-summary",
+      "description": "End of day summary",
+      "schedule": "0 {{EVENING_HOUR}} * * *",
+      "timezone": "{{TIMEZONE}}",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "🌙 EOD SUMMARY TIME\n\n1. Review what happened today\n2. Check for pending action items\n3. Preview tomorrow's calendar\n4. Send evening wrap-up to {{USER_NAME}}\n\nFollow the EOD template in AGENTS.md.",
+        "deliver": true,
+        "channel": "{{CHANNEL}}"
+      }
+    },
+    {
+      "name": "meeting-prep-check",
+      "description": "Check for upcoming meetings every 30 minutes",
+      "schedule": "*/30 * * * *",
+      "timezone": "{{TIMEZONE}}",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Check if any meetings in the next 30 minutes. If so, send a prep reminder. Otherwise, HEARTBEAT_OK."
+      }
+    }
+  ]
+}
