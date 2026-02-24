@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw - AI Assistants That Actually Work</title>
+    <meta name="description" content="Your own AI assistant. Set up in minutes. Customized for you. Choose a template, answer a few questions, and get an AI that knows your workflow.">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #0ea5e9;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #22c55e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        /* Problem/Solution Section */
+        .section {
+            padding: 80px 20px;
+        }
+        
+        .section-dark {
+            background: var(--dark);
+            color: white;
+        }
+        
+        .section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .section p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            text-align: center;
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+        
+        .feature {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 500;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .feature .check {
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        /* Templates Section */
+        .templates {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .template-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .template-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+        }
+        
+        .template-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .template-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .template-card .tagline {
+            color: var(--gray);
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+        
+        .template-card ul {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+        
+        .template-card li {
+            padding: 5px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .template-card li::before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            position: absolute;
+            left: 8px;
+        }
+        
+        .template-card .best-for {
+            font-size: 0.9rem;
+            color: var(--gray);
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+        
+        /* How It Works */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .step {
+            text-align: center;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+        
+        .step h3 {
+            margin-bottom: 10px;
+        }
+        
+        /* Pricing Section */
+        .pricing {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+        
+        .price-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+        
+        .price-card.featured {
+            border: 3px solid var(--primary);
+            transform: scale(1.05);
+        }
+        
+        .price-card.featured::before {
+            content: "POPULAR";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .price-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .price span {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: normal;
+        }
+        
+        .price-card ul {
+            list-style: none;
+            margin: 25px 0;
+            text-align: left;
+        }
+        
+        .price-card li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .price-card li::before {
+            content: "✓";
+            color: var(--success);
+            position: absolute;
+            left: 0;
+        }
+        
+        .price-button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        
+        .price-button:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* Call CTA */
+        .call-cta {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .call-cta h3 {
+            color: #92400e;
+            margin-bottom: 10px;
+        }
+        
+        .call-cta p {
+            margin-bottom: 20px;
+        }
+        
+        .call-cta a {
+            display: inline-block;
+            background: #f59e0b;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* FAQ Section */
+        .faq {
+            max-width: 800px;
+            margin: 50px auto 0;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 20px 0;
+        }
+        
+        .faq-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .faq-item p {
+            color: var(--gray);
+            text-align: left;
+            margin: 0;
+        }
+        
+        /* About Section */
+        .about {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .about-image {
+            width: 200px;
+            height: 200px;
+            background: var(--gray);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        
+        .about-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .about-text .title {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        footer a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .templates {
+                grid-template-columns: 1fr;
+            }
+            
+            .price-card.featured {
+                transform: none;
+            }
+            
+            .about {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Your Own AI Assistant.<br>Set Up in Minutes. Customized for You.</h1>
+            <p>Choose a template. Answer a few questions. Get an AI assistant that knows your workflow, talks to you on WhatsApp or Telegram, and actually gets things done.</p>
+            <a href="#templates" class="cta-button">Choose Your Template →</a>
+        </div>
+    </section>
+    
+    <!-- Problem Section -->
+    <section class="section">
+        <div class="container">
+            <h2>AI That Actually Works For You</h2>
+            <p>You've tried ChatGPT. Maybe Claude. They're impressive — but they forget everything, can't take action, and you're always starting from scratch.</p>
+            <p>What if you had an AI that <strong>remembers</strong>, <strong>acts</strong>, and <strong>works proactively</strong> — even while you sleep?</p>
+            
+            <div class="features">
+                <div class="feature"><span class="check">✓</span> Remembers everything</div>
+                <div class="feature"><span class="check">✓</span> Takes real action</div>
+                <div class="feature"><span class="check">✓</span> Works while you sleep</div>
+                <div class="feature"><span class="check">✓</span> Talks via WhatsApp/Telegram</div>
+                <div class="feature"><span class="check">✓</span> Your data stays private</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Templates Section -->
+    <section class="section section-dark" id="templates">
+        <div class="container">
+            <h2>Choose Your Template</h2>
+            <p>Pre-built AI assistants for common needs. Pick one, customize it, and go.</p>
+            
+            <div class="templates">
+                <div class="template-card">
+                    <div class="template-icon">🎯</div>
+                    <h3>Executive Assistant</h3>
+                    <div class="tagline">"Your AI Chief of Staff"</div>
+                    <ul>
+                        <li>Morning briefings with weather, calendar, priorities</li>
+                        <li>Email triage and draft responses</li>
+                        <li>Meeting prep and follow-ups</li>
+                        <li>Smart reminders that actually help</li>
+                    </ul>
+                    <div class="best-for"><strong>Best for:</strong> Executives, entrepreneurs, busy professionals</div>
+                </div>
+                
+                <div class="template-card">
+                    <div class="template-icon">✍️</div>
+                    <h3>Content Creator</h3>
+                    <div class="tagline">"Your AI Writing Partner"</div>
+                    <ul>
+                        <li>Research and draft blog posts</li>
+                        <li>Schedule social media</li>
+                        <li>Track content performance</li>
+                        <li>Never miss a publishing deadline</li>
+                    </ul>
+                    <div class="best-for"><strong>Best for:</strong> Bloggers, marketers, creators</div>
+                </div>
+                
+                <div class="template-card">
+                    <div class="template-icon">📈</div>
+                    <h3>Trading Desk</h3>
+                    <div class="tagline">"Your AI Market Analyst"</div>
+                    <ul>
+                        <li>Real-time market monitoring</li>
+                        <li>Position tracking and alerts</li>
+                        <li>Research synthesis</li>
+                        <li>Risk checks on autopilot</li>
+                    </ul>
+                    <div class="best-for"><strong>Best for:</strong> Traders, investors, prediction market enthusiasts</div>
+                </div>
+                
+                <div class="template-card">
+                    <div class="template-icon">🔬</div>
+                    <h3>Research Assistant</h3>
+                    <div class="tagline">"Your AI Literature Partner"</div>
+                    <ul>
+                        <li>Paper summarization</li>
+                        <li>Source tracking and citation</li>
+                        <li>Knowledge synthesis</li>
+                        <li>Weekly reading digests</li>
+                    </ul>
+                    <div class="best-for"><strong>Best for:</strong> Academics, analysts, curious minds</div>
+                </div>
+                
+                <div class="template-card">
+                    <div class="template-icon">🏠</div>
+                    <h3>Home Manager</h3>
+                    <div class="tagline">"Your AI Household Coordinator"</div>
+                    <ul>
+                        <li>Family calendar sync</li>
+                        <li>Meal planning and grocery lists</li>
+                        <li>Home maintenance reminders</li>
+                        <li>Activity tracking for kids</li>
+                    </ul>
+                    <div class="best-for"><strong>Best for:</strong> Parents, families, household managers</div>
+                </div>
+                
+                <div class="template-card">
+                    <div class="template-icon">🛠️</div>
+                    <h3>Developer Companion</h3>
+                    <div class="tagline">"Your AI Coding Partner"</div>
+                    <ul>
+                        <li>GitHub issue monitoring</li>
+                        <li>PR summaries and reviews</li>
+                        <li>Documentation drafting</li>
+                        <li>Daily repo digests</li>
+                    </ul>
+                    <div class="best-for"><strong>Best for:</strong> Developers, engineering leads, OSS maintainers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- How It Works -->
+    <section class="section">
+        <div class="container">
+            <h2>How It Works</h2>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Choose Your Template</h3>
+                    <p>Pick the assistant type that matches your needs.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Customize</h3>
+                    <p>Answer a few quick questions: name, personality, schedule, integrations.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Connect</h3>
+                    <p>Link your messaging app — WhatsApp, Telegram, Discord, or Slack.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Go</h3>
+                    <p>Your AI assistant introduces itself and gets to work.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pricing Section -->
+    <section class="section section-dark" id="pricing">
+        <div class="container">
+            <h2>Simple, Transparent Pricing</h2>
+            <p>Managed hosting included. No DevOps required.</p>
+            
+            <div class="pricing">
+                <div class="price-card">
+                    <h3>Starter</h3>
+                    <div class="price">$97<span>/mo</span></div>
+                    <ul>
+                        <li>Template of your choice</li>
+                        <li>Managed hosting</li>
+                        <li>1 messaging channel</li>
+                        <li>1 integration</li>
+                        <li>Community Discord support</li>
+                    </ul>
+                    <a href="#" class="price-button">Get Started</a>
+                </div>
+                
+                <div class="price-card featured">
+                    <h3>Pro</h3>
+                    <div class="price">$197<span>/mo</span></div>
+                    <ul>
+                        <li>Template (customizable)</li>
+                        <li>Managed hosting</li>
+                        <li>All messaging channels</li>
+                        <li>Unlimited integrations</li>
+                        <li>Email support (48h)</li>
+                    </ul>
+                    <a href="#" class="price-button">Get Started</a>
+                </div>
+                
+                <div class="price-card">
+                    <h3>Business</h3>
+                    <div class="price">$497<span>/mo</span></div>
+                    <ul>
+                        <li>Custom template config</li>
+                        <li>Dedicated server</li>
+                        <li>All channels + integrations</li>
+                        <li>Priority email (24h)</li>
+                        <li>Onboarding call included</li>
+                    </ul>
+                    <a href="#" class="price-button">Get Started</a>
+                </div>
+                
+                <div class="price-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">$1,500+<span>/mo</span></div>
+                    <ul>
+                        <li>Fully custom build</li>
+                        <li>White-glove onboarding</li>
+                        <li>Premium Support</li>
+                        <li>Multiple assistants</li>
+                        <li>Limited availability</li>
+                    </ul>
+                    <a href="#" class="price-button">Contact Us</a>
+                </div>
+            </div>
+            
+            <!-- Call CTA -->
+            <div class="call-cta">
+                <h3>Need hands-on help?</h3>
+                <p>Book a strategy call with Amanda Kavner, PhD starting at $300 for the call.</p>
+                <a href="#">Book a Call →</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section class="section">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            
+            <div class="faq">
+                <div class="faq-item">
+                    <h3>Is my data private?</h3>
+                    <p>Yes. Your assistant runs on infrastructure you control. We don't see your conversations, emails, or data.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>What about AI costs?</h3>
+                    <p>You'll need an API key from Anthropic (Claude) or OpenAI. Typical usage is $10-50/month depending on how much you chat.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>Can I switch templates?</h3>
+                    <p>Yes! Templates are configurations — you can install multiple or switch anytime.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>What if I need something custom?</h3>
+                    <p>Start with the closest template, then reach out about Enterprise customization.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h3>How is this different from ChatGPT/Claude?</h3>
+                    <p>ChatGPT forgets you every conversation. OpenClaw assistants remember, take action, and work proactively even when you're not chatting.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2>Who Built This?</h2>
+            
+            <div class="about">
+                <img src="https://cerebratech.ai/wp-content/uploads/2026/02/dr-kavner.jpg" alt="Dr. Kavner" class="about-image" style="width: 200px; height: 200px; border-radius: 50%; object-fit: cover;">
+                <div class="about-text">
+                    <h3>Amanda Kavner, PhD</h3>
+                    <div class="title">Computational Cognitive Science</div>
+                    <p>"I've spent years studying how minds work — biological and artificial. I built these systems for myself first: an AI Chief of Staff that manages my calendar, a trading desk that monitors markets, a content creator that helps me publish consistently.</p>
+                    <p>Now I'm packaging what I learned so you can have the same thing — without the PhD or the months of configuration."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Final CTA -->
+    <section class="hero">
+        <div class="container">
+            <h2>Ready to Get Started?</h2>
+            <p>Choose your template and have your AI assistant running today.</p>
+            <a href="#templates" class="cta-button">Choose Your Template →</a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>OpenClaw</strong> — AI Assistants That Actually Work</p>
+            <p style="margin-top: 10px; opacity: 0.7;">Built by <a href="https://cerebratech.ai">Cerebratech AI</a> | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            <p style="margin-top: 10px; opacity: 0.5; font-size: 0.9rem;">Templates powered by Clawdbot open-source framework</p>
+        </div>
+    </footer>
+</body>
+</html>

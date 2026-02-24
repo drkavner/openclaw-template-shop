@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw Template Pack - 6 AI Agent Configurations</title>
+    <meta name="description" content="Get 6 pre-built AI agent templates for OpenClaw. Executive Assistant, Content Creator, Trading Desk, Research Assistant, Home Manager, and Developer Companion. Instant download.">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #22c55e;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #0ea5e9 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        header h1 { font-size: 2.5rem; margin-bottom: 15px; }
+        header p { font-size: 1.2rem; opacity: 0.95; max-width: 600px; margin: 0 auto; }
+        
+        /* Main Content */
+        .main { padding: 60px 20px; }
+        
+        .product-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+        
+        @media (max-width: 768px) {
+            .product-box { grid-template-columns: 1fr; }
+        }
+        
+        /* Templates List */
+        .templates h2 { font-size: 1.8rem; margin-bottom: 25px; }
+        
+        .template-item {
+            display: flex;
+            gap: 15px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+        .template-icon { font-size: 2rem; }
+        .template-info h3 { font-size: 1.1rem; margin-bottom: 5px; }
+        .template-info p { color: var(--gray); font-size: 0.95rem; }
+        
+        /* Purchase Box */
+        .purchase-box {
+            background: white;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 30px;
+        }
+        
+        .price-tag {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .price-tag .amount {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .price-tag .label {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        .buy-button {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .buy-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .includes {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #eee;
+        }
+        .includes h4 {
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+        .includes ul { list-style: none; }
+        .includes li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        .includes li::before {
+            content: "✓";
+            color: var(--success);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .guarantee {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f0fdf4;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #166534;
+        }
+        
+        /* What You Get */
+        .details {
+            padding: 60px 20px;
+            background: var(--dark);
+            color: white;
+        }
+        .details h2 { text-align: center; margin-bottom: 40px; }
+        
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+        .file-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .file-item .icon { font-size: 2rem; margin-bottom: 10px; }
+        .file-item h4 { margin-bottom: 5px; }
+        .file-item p { font-size: 0.9rem; opacity: 0.8; }
+        
+        /* Footer */
+        footer {
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--gray);
+        }
+        footer a { color: var(--primary); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🚀 OpenClaw Template Pack</h1>
+            <p>6 pre-built AI agent configurations. Copy, paste, customize. Your AI assistant running in minutes.</p>
+        </div>
+    </header>
+    
+    <section class="main">
+        <div class="container">
+            <div class="product-box">
+                <div class="templates">
+                    <h2>What's Included</h2>
+                    
+                    <div class="template-item">
+                        <div class="template-icon">🎯</div>
+                        <div class="template-info">
+                            <h3>Executive Assistant</h3>
+                            <p>AI Chief of Staff — morning briefings, email triage, meeting prep, smart reminders</p>
+                        </div>
+                    </div>
+                    
+                    <div class="template-item">
+                        <div class="template-icon">✍️</div>
+                        <div class="template-info">
+                            <h3>Content Creator</h3>
+                            <p>AI Writing Partner — research, draft blogs, schedule social, track performance</p>
+                        </div>
+                    </div>
+                    
+                    <div class="template-item">
+                        <div class="template-icon">📈</div>
+                        <div class="template-info">
+                            <h3>Trading Desk</h3>
+                            <p>AI Market Analyst — real-time monitoring, position tracking, risk alerts</p>
+                        </div>
+                    </div>
+                    
+                    <div class="template-item">
+                        <div class="template-icon">🔬</div>
+                        <div class="template-info">
+                            <h3>Research Assistant</h3>
+                            <p>AI Literature Partner — paper summaries, citations, knowledge synthesis</p>
+                        </div>
+                    </div>
+                    
+                    <div class="template-item">
+                        <div class="template-icon">🏠</div>
+                        <div class="template-info">
+                            <h3>Home Manager</h3>
+                            <p>AI Household Coordinator — calendar sync, meal planning, maintenance reminders</p>
+                        </div>
+                    </div>
+                    
+                    <div class="template-item">
+                        <div class="template-icon">🛠️</div>
+                        <div class="template-info">
+                            <h3>Developer Companion</h3>
+                            <p>AI Coding Partner — GitHub monitoring, PR reviews, repo digests</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="purchase-box">
+                    <div class="price-tag">
+                        <div class="amount">$49</div>
+                        <div class="label">one-time purchase</div>
+                    </div>
+                    
+                    <a href="https://buy.stripe.com/28E3cw4FT3US9EJfM0a7C02" class="buy-button">
+                        Get the Template Pack →
+                    </a>
+                    
+                    <div class="includes">
+                        <h4>You'll get:</h4>
+                        <ul>
+                            <li>All 6 template configurations</li>
+                            <li>SOUL.md, AGENTS.md, HEARTBEAT.md for each</li>
+                            <li>Pre-configured cron jobs</li>
+                            <li>Setup instructions</li>
+                            <li>Customization variables</li>
+                            <li>Instant download (ZIP file)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="guarantee">
+                        💯 30-day money-back guarantee. No questions asked.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="details">
+        <div class="container">
+            <h2>Each Template Includes</h2>
+            
+            <div class="files-grid">
+                <div class="file-item">
+                    <div class="icon">🧠</div>
+                    <h4>SOUL.md</h4>
+                    <p>Personality, values, communication style</p>
+                </div>
+                <div class="file-item">
+                    <div class="icon">📋</div>
+                    <h4>AGENTS.md</h4>
+                    <p>Workspace rules and behaviors</p>
+                </div>
+                <div class="file-item">
+                    <div class="icon">💓</div>
+                    <h4>HEARTBEAT.md</h4>
+                    <p>Proactive check routines</p>
+                </div>
+                <div class="file-item">
+                    <div class="icon">⏰</div>
+                    <h4>crons.json</h4>
+                    <p>Scheduled automation jobs</p>
+                </div>
+                <div class="file-item">
+                    <div class="icon">🔧</div>
+                    <h4>variables.json</h4>
+                    <p>Easy customization options</p>
+                </div>
+                <div class="file-item">
+                    <div class="icon">📖</div>
+                    <h4>README.md</h4>
+                    <p>Setup guide and docs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>Built by <a href="https://cerebratech.ai">Cerebratech AI</a></p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">For use with <a href="https://github.com/openclaw/openclaw">OpenClaw</a> / Clawdbot</p>
+        </div>
+    </footer>
+</body>
+</html>
